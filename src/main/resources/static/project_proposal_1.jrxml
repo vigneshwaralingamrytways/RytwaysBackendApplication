@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="project_proposal4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0eb024f5-6ea2-4af4-92cf-591984783a4f">
+	<parameter name="Parameter1" class="java.lang.String"/>
+	<parameter name="projectName" class="java.lang.String"/>
+	<parameter name="customerName" class="java.lang.String"/>
+	<parameter name="emailId" class="java.lang.String"/>
+	<parameter name="url" class="java.lang.String"/>
+	<parameter name="proposalDate" class="java.util.Date"/>
+	<parameter name="logoImage" class="java.io.InputStream"/>
+	<parameter name="quotationRefNo" class="java.lang.String"/>
+	<parameter name="customerCity" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<background>
+		<band height="802" splitType="Stretch">
+			<rectangle>
+				<reportElement x="20" y="0" width="515" height="802" uuid="a1b2c3d4-e5f6-4789-0123-456789abcdef"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+		</band>
+	</background>
+	<title>
+		<band height="215" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="30" width="555" height="30" uuid="ad0b90f9-0083-4c85-b281-aa87e4104206"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PROPOSAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="60" width="555" height="30" uuid="aff5a731-07ba-4fe9-9d49-be51f5c10e77"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[FOR]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="90" width="555" height="30" uuid="778c746d-6782-4407-a1f7-82b7497ca8b0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{projectName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="120" width="555" height="30" uuid="2522dbdf-ff8d-480e-81f4-aa7634fed2e7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Submitted To]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="150" width="555" height="30" uuid="cdd80365-82d8-49f9-9320-88115096ff96"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{customerName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="0" y="180" width="555" height="30" uuid="b67aa65d-2d87-4e49-9f23-4271a00299d7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["City: "+$P{customerCity}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="400" splitType="Stretch">
+			<image hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="0" y="40" width="555" height="80" uuid="a590270f-6c09-4393-8ec2-3198a6bbe5b4"/>
+				<imageExpression><![CDATA[$P{logoImage}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="0" y="190" width="555" height="40" uuid="f31c9bf2-6501-4d86-8c1f-3f54313b537f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RYTWAYS SOFTWARE TECHNOLOGIES
+Private Limited]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="250" width="555" height="20" uuid="d58c400b-6de2-49ad-8cc5-103de45e3513"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["E-Mail: " + ($P{emailId} != null ? $P{emailId} : "")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="270" width="555" height="20" uuid="90167e17-04b5-46ca-8527-6ad4974d98ff"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA["URL: " + ($P{url} != null ? $P{url} : "")]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd MMM yyyy">
+				<reportElement x="0" y="300" width="555" height="20" uuid="525e4824-e62f-401f-bf16-45f7f019e404"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{proposalDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="330" width="555" height="20" uuid="16cecefc-b0df-40bb-9298-0bc85560b8f2"/>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Quotation Ref No: " + $P{quotationRefNo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="-5" width="555" height="30" uuid="66a0a86c-85f6-4612-8f9d-31135dc7d2fa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Submitted By]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

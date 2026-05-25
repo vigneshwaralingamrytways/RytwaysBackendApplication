@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="offerletter" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7c95750b-2746-4843-8bb4-ef12f2aaf5d9">
+	<parameter name="name" class="java.lang.String"/>
+	<parameter name="salary" class="java.lang.String"/>
+	<parameter name="date" class="java.lang.String"/>
+	<parameter name="expectedJoiningDate" class="java.lang.String"/>
+	<parameter name="para1" class="java.lang.String"/>
+	<parameter name="para2" class="java.lang.String"/>
+	<parameter name="para3" class="java.lang.String"/>
+	<parameter name="logoImage" class="java.io.InputStream"/>
+	<parameter name="stampImage" class="java.io.InputStream"/>
+	<parameter name="headerImage" class="java.io.InputStream"/>
+	<parameter name="footerImage1" class="java.io.InputStream"/>
+	<parameter name="footerImage2" class="java.io.InputStream"/>
+	<parameter name="email" class="java.lang.String"/>
+	<parameter name="mobileNo" class="java.lang.String"/>
+	<parameter name="webAddress" class="java.lang.String"/>
+	<parameter name="emailImage" class="java.io.InputStream"/>
+	<parameter name="phoneImage" class="java.io.InputStream"/>
+	<parameter name="webImage" class="java.io.InputStream"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="85" splitType="Stretch">
+			<image>
+				<reportElement x="430" y="1" width="125" height="80" uuid="95b47cde-e44c-4fbd-bc78-60c4d6fb3b4a"/>
+				<imageExpression><![CDATA[$P{headerImage}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="5" y="1" width="175" height="59" uuid="c27e0654-51cd-4df6-854d-f56163e30d16"/>
+				<imageExpression><![CDATA[$P{logoImage}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="20" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="20" uuid="7c6f60f3-7964-4b75-9fef-98bb7fd77eea"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[OFFER LETTER]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="220" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="0" width="30" height="20" uuid="a19cfd38-3cb5-4509-bc20-4e7e52828487"/>
+				<text><![CDATA[Dear ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="30" y="0" width="525" height="20" uuid="154e4577-23c8-4deb-a369-031c2f2aa3e8"/>
+				<textFieldExpression><![CDATA[$P{name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="20" width="555" height="50" uuid="8c86518e-e146-4111-8ab0-e9b9426eff15"/>
+				<textFieldExpression><![CDATA[$P{para1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="90" width="555" height="50" uuid="b0a4d679-95d0-462e-b2a6-8f2957046a54"/>
+				<textFieldExpression><![CDATA[$P{para2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="160" width="555" height="40" uuid="2054b938-e2c7-4e58-8a0c-a440db54898e"/>
+				<textFieldExpression><![CDATA[$P{para3}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="120">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="0" width="280" height="20" uuid="1e513c76-c1a0-4749-93a2-2efb5aa94975"/>
+				<text><![CDATA[Regards ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="280" y="0" width="275" height="50" uuid="d6e5f89d-1703-4595-8978-808f04655e61"/>
+				<text><![CDATA[I Wish to Accept the Offer
+
+Regards]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="280" y="70" width="275" height="20" uuid="77b6aa71-cf81-4bf7-b0c1-2d74ea885468"/>
+				<textFieldExpression><![CDATA[$P{name}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="20" width="280" height="60" uuid="e2b98ef2-4a51-47c1-a4f0-9cf858765e6b"/>
+				<text><![CDATA[Digitally signed by
+T M LAKSHMI NARAYANAN]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="99" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<image>
+				<reportElement x="5" y="2" width="101" height="80" uuid="f23dbf79-0b3f-4d3e-8d2c-e6c346ce96ca"/>
+				<imageExpression><![CDATA[$P{footerImage1}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="106" y="20" width="449" height="20" uuid="ffd76e6d-4a7a-4cb1-a3f1-2b474d989339"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[CIN: U72900TN2013PTC090394]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="106" y="40" width="449" height="20" uuid="0b02f1fd-73a1-4364-92a4-cb75f3754441"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[34/21, 3rd Street,  Rajajinagar, Villivakkam, Chennai 600049.]]></text>
+			</staticText>
+			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+				<reportElement x="141" y="60" width="98" height="20" uuid="a12a65da-0949-4de4-8993-b4590d6d56ba">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{email}]]></textFieldExpression>
+				<hyperlinkReferenceExpression><![CDATA["mailto:" + $P{email}]]></hyperlinkReferenceExpression>
+				<hyperlinkWhenExpression><![CDATA[$P{email} != null && !$P{email}.isEmpty()]]></hyperlinkWhenExpression>
+				<hyperlinkTooltipExpression><![CDATA["Click to email " + $P{email}]]></hyperlinkTooltipExpression>
+			</textField>
+			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+				<reportElement x="274" y="60" width="100" height="20" uuid="38d5768c-478c-488c-afe5-bef50f25e6e2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{mobileNo}]]></textFieldExpression>
+				<hyperlinkReferenceExpression><![CDATA["tel:" + $P{mobileNo}]]></hyperlinkReferenceExpression>
+				<hyperlinkWhenExpression><![CDATA[$P{mobileNo} != null && !$P{mobileNo}.isEmpty()]]></hyperlinkWhenExpression>
+			</textField>
+			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+				<reportElement x="409" y="60" width="100" height="20" uuid="98390a63-a67d-4713-b5f7-a4ee7d978d06">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{webAddress}]]></textFieldExpression>
+				<hyperlinkReferenceExpression><![CDATA["http://" + $P{webAddress}]]></hyperlinkReferenceExpression>
+				<hyperlinkWhenExpression><![CDATA[$P{webAddress} != null && !$P{webAddress}.isEmpty()]]></hyperlinkWhenExpression>
+			</textField>
+			<image>
+				<reportElement x="106" y="60" width="35" height="20" uuid="a1d28646-be40-4fc8-87e8-17d031884029">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{emailImage}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="239" y="60" width="35" height="20" uuid="69a5b111-893b-40f8-bf35-f1a88faaa956">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{phoneImage}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="374" y="60" width="35" height="20" uuid="60240972-b495-4718-b240-a0e5ad68d387">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{webImage}]]></imageExpression>
+			</image>
+		</band>
+	</pageFooter>
+</jasperReport>

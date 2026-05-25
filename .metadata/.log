@@ -1,0 +1,103 @@
+!SESSION 2025-11-12 19:37:02.156 -----------------------------------------------
+eclipse.buildId=4.34.0.20241128-0756
+java.version=21.0.5
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en_US
+Framework arguments:  -product org.eclipse.epp.package.jee.product /home/vignesh/workspace/springboot/RytwaysBackEnd
+Command-line arguments:  -os linux -ws gtk -arch x86_64 -product org.eclipse.epp.package.jee.product /home/vignesh/workspace/springboot/RytwaysBackEnd
+
+!ENTRY ch.qos.logback.classic 1 0 2025-11-12 19:37:05.470
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2025-11-12 19:37:41.987
+!MESSAGE Logback config file: /home/vignesh/workspace/springboot/RytwaysBackEnd/.metadata/.plugins/org.eclipse.m2e.logback/logback.2.7.0.20241001-1350.xml
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:43.335
+!MESSAGE Successfully installed language server binaries in /opt/eclipse/configuration/org.eclipse.osgi/1008/data/lsp.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:43.397
+!MESSAGE Passing through NO_PROXY to the language server.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:43.413
+!MESSAGE Language server logs saved to: /home/vignesh/.gitlab_plugin/language_server.log.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:43.521
+!MESSAGE Language server started successfully.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:44.547
+!MESSAGE Initialized Language Server: InitializeResult [
+  capabilities = ServerCapabilities [
+    positionEncoding = null
+    textDocumentSync = Either [
+      left = Full
+      right = null
+    ]
+    notebookDocumentSync = null
+    hoverProvider = null
+    completionProvider = CompletionOptions [
+      resolveProvider = true
+      triggerCharacters = null
+      allCommitCharacters = null
+      completionItem = null
+      workDoneProgress = null
+    ]
+    signatureHelpProvider = null
+    definitionProvider = null
+    typeDefinitionProvider = null
+    implementationProvider = null
+    referencesProvider = null
+    documentHighlightProvider = null
+    documentSymbolProvider = null
+    workspaceSymbolProvider = null
+    codeActionProvider = null
+    codeLensProvider = null
+    documentFormattingProvider = null
+    documentRangeFormattingProvider = null
+    documentOnTypeFormattingProvider = null
+    renameProvider = null
+    documentLinkProvider = null
+    colorProvider = null
+    foldingRangeProvider = null
+    declarationProvider = null
+    executeCommandProvider = null
+    workspace = WorkspaceServerCapabilities [
+      workspaceFolders = WorkspaceFoldersOptions [
+        supported = true
+        changeNotifications = Either [
+          left = null
+          right = true
+        ]
+      ]
+      fileOperations = null
+    ]
+    typeHierarchyProvider = null
+    callHierarchyProvider = null
+    selectionRangeProvider = null
+    linkedEditingRangeProvider = null
+    semanticTokensProvider = null
+    monikerProvider = null
+    inlayHintProvider = null
+    inlineValueProvider = null
+    diagnosticProvider = null
+    experimental = null
+  ]
+  serverInfo = ServerInfo [
+    name = "GitLab Language Server"
+    version = "7.39.0"
+  ]
+]
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:44.552
+!MESSAGE Sending configuration change notification to Language Server.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:37:44.567
+!MESSAGE Sending configuration change notification to Language Server.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:41:52.606
+!MESSAGE Ended all Code Suggestion sessions.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:41:52.608
+!MESSAGE Canceling the timer for token refresh.
+
+!ENTRY com.gitlab.eclipse.gitlab-eclipse-plugin 1 0 2025-11-12 19:41:52.626
+!MESSAGE Language Server exited.
