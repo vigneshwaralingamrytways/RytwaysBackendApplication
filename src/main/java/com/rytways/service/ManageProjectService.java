@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 import org.modelmapper.Conditions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -71,7 +72,7 @@ public class ManageProjectService {
 
 	public List<ManageProject> getall() {
 
-		return repo.findAll();
+		return repo.findAll(Sort.by(Sort.Direction.DESC, "projectEnquiryDate"));
 	}
 
 	public ManageProject create(ManageProject project) {
@@ -106,7 +107,9 @@ public class ManageProjectService {
 		ManageProject project = repo.findById(projectId)
 				.orElseThrow(() -> new RuntimeException("Project not found with this id:" + projectId));
 
-		PaymentDetailsEntity payment = paymentRepo.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderId);
+		Optional<PaymentDetailsEntity> paymentOpt = paymentRepo.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderId);
+		PaymentDetailsEntity payment=paymentOpt.get();
+		
 		if (payment == null) {
 			throw new RuntimeException("Payment not found for invoiceHeaderId: " + invoiceHeaderId);
 		}
@@ -294,7 +297,8 @@ public class ManageProjectService {
 			parameters.put("customerCity", project.getCustomer().getCity());
 			parameters.put("emailId", "lakshmie@rytways.com");
 			parameters.put("url", "www.rytways.com");
-			parameters.put("proposalDate", java.sql.Date.valueOf(project.getQuatationDate()));
+			parameters.put("proposalDate",
+					project.getQuatationDate() != null ? java.sql.Date.valueOf(project.getQuatationDate()) : null);
 			parameters.put("scopeOfWork", project.getScopeOfWork());
 //			parameters.put("paymentTerms", " Payment");
 			parameters.put("quotationRefNo", project.getQuatationReferenceNo());

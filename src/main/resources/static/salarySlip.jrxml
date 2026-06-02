@@ -41,8 +41,9 @@
 	<parameter name="totalEarnings" class="java.lang.String"/>
 	<parameter name="totalDeductions" class="java.lang.String"/>
 	<parameter name="paySlipMonth" class="java.lang.String"/>
-	<parameter name="date" class="java.util.Date"/>
+	<parameter name="date" class="java.time.LocalDate"/>
 	<parameter name="netTotalInwords" class="java.lang.String"/>
+	<parameter name="logoImage" class="java.lang.Object"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -53,18 +54,18 @@
 		<band height="80" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<image>
-				<reportElement x="0" y="0" width="180" height="80" uuid="fd135b5e-3838-4c26-8f82-75a786b52ed3">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<imageExpression><![CDATA["/home/vignesh/Pictures/logo.png"]]></imageExpression>
-			</image>
+    <reportElement x="0" y="0" width="180" height="80" uuid="fd135b5e-3838-4c26-8f82-75a786b52ed3">
+        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+    </reportElement>
+    <box>
+        <topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+        <leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+        <bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+        <rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+    </box>
+    <imageExpression><![CDATA[$P{logoImage}]]></imageExpression>
+</image>
 			<staticText>
 				<reportElement x="180" y="0" width="371" height="80" uuid="3d526354-00a7-4971-9038-c958c749f4a2"/>
 				<box>

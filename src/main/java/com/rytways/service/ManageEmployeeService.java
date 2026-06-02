@@ -197,6 +197,9 @@ public class ManageEmployeeService {
 
 	public Map<String, Object> calculateMonthlySalary(Long employeeId, LocalDate inputDate) {
 
+		if (inputDate == null) {
+			throw new IllegalArgumentException("Input date cannot be null");
+		}
 		ManageEmployeeEntity emp = repo.findById(employeeId)
 				.orElseThrow(() -> new RuntimeException("Employee not found with id: " + employeeId));
 		LocalDate startDate = inputDate.withDayOfMonth(1);
@@ -210,17 +213,18 @@ public class ManageEmployeeService {
 		long totalHalfDay = 0;
 		long totalAbsent = 0;
 		long totalLeave = 0;
-
-		for (MarkAttendenceEntity att : attendanceList) {
-			String status = att.getAttendanceType().getAttendenceTypeName().toUpperCase();
-			if (status.contains("PRESENT"))
-				totalPresent++;
-			else if (status.contains("HALF"))
-				totalHalfDay++;
-			else if (status.contains("ABSENT"))
-				totalAbsent++;
-			else if (status.contains("LEAVE"))
-				totalLeave++;
+		if (attendanceList != null) {
+			for (MarkAttendenceEntity att : attendanceList) {
+				String status = att.getAttendanceType().getAttendenceTypeName().toUpperCase();
+				if (status.contains("PRESENT"))
+					totalPresent++;
+				else if (status.contains("HALF"))
+					totalHalfDay++;
+				else if (status.contains("ABSENT"))
+					totalAbsent++;
+				else if (status.contains("LEAVE"))
+					totalLeave++;
+			}
 		}
 
 		double totalPayableDays = totalPresent + (totalHalfDay * 0.5);
@@ -231,28 +235,39 @@ public class ManageEmployeeService {
 		List<Map<String, Object>> deductions = new ArrayList<>();
 		double totalEarnings = 0;
 		double totalDeductions = 0;
+		if (salaryStructure != null) {
+			for (AssignSalaryStructureEntity structure : salaryStructure) {
+				if (structure == null || structure.getSalaryDefine() == null) {
+					continue;
+				}
+				Map<String, Object> component = new HashMap<>();
 
-		for (AssignSalaryStructureEntity structure : salaryStructure) {
-			Map<String, Object> component = new HashMap<>();
-			String type = structure.getSalaryDefine().getComponentType().getComponentType().toUpperCase();
-			String name = structure.getSalaryDefine().getComponentName();
-			Double value = structure.getCurrentComponentValue();
-
+//				String type = structure.getSalaryDefine().getComponentType().getComponentType().toUpperCase();
+				String type = "";
+				if (structure.getSalaryDefine().getComponentType() != null
+						&& structure.getSalaryDefine().getComponentType().getComponentType() != null) {
+					type = structure.getSalaryDefine().getComponentType().getComponentType().toUpperCase();
+				}
+				String name = structure.getSalaryDefine().getComponentName() != null
+						? structure.getSalaryDefine().getComponentName()
+						: "N/A";
+				Double value = structure.getCurrentComponentValue() != null ? structure.getCurrentComponentValue()
+						: 0.0;
 //			(Value / Total Days in Month) * Worked Days
 
-			Double finalValue = value / totalDaysInMonth * totalPayableDays;
-			component.put("name", name);
-			component.put("value", String.format("%.2f", finalValue));
+				Double finalValue = (totalDaysInMonth > 0) ? (value / totalDaysInMonth * totalPayableDays) : 0.0;
+				component.put("name", name);
+				component.put("value", String.format("%.2f", finalValue));
 
-			if (type.equals("EARNING")) {
-				earnings.add(component);
-				totalEarnings += finalValue;
-			} else if (type.equals("DEDUCTION")) {
-				deductions.add(component);
-				totalDeductions += finalValue;
+				if (type.equals("EARNING")) {
+					earnings.add(component);
+					totalEarnings += finalValue;
+				} else if (type.equals("DEDUCTION")) {
+					deductions.add(component);
+					totalDeductions += finalValue;
+				}
 			}
 		}
-
 		double netSalary = totalEarnings - totalDeductions;
 		List<Map<String, Object>> combinedList = new ArrayList<>();
 		int maxSize = Math.max(earnings.size(), deductions.size());
@@ -277,12 +292,15 @@ public class ManageEmployeeService {
 		}
 		Map<String, Object> data = new HashMap<>();
 		data.put("date", startDate);
-		data.put("employeeName", emp.getEmployeeName());
-		data.put("employeeCode", emp.getEmployeeCode());
-		data.put("designation", emp.getDesignation());
+		data.put("employeeName", emp.getEmployeeName() != null ? emp.getEmployeeName() : "");
+		data.put("employeeCode", emp.getEmployeeCode() != null ? emp.getEmployeeCode() : "");
+		data.put("designation", emp.getDesignation() != null ? emp.getDesignation() : "");
 		data.put("monthYear", inputDate.getMonth().name() + "," + inputDate.getYear());
-		data.put("department", emp.getDepartment().getDepartmentName());
-
+//		data.put("department", emp.getDepartment().getDepartmentName());
+		String deptName = (emp.getDepartment() != null && emp.getDepartment().getDepartmentName() != null)
+				? emp.getDepartment().getDepartmentName()
+				: "N/A";
+		data.put("department", deptName);
 		data.put("payDays", totalPayableDays);
 		data.put("leaveDays", totalNonPayableDays);
 		data.put("presentDays", totalPresent);
@@ -320,7 +338,7 @@ public class ManageEmployeeService {
 		parameters.put("totalDeductions", data.get("totalDeductions"));
 		parameters.put("netSalary", String.valueOf(data.get("netSalary")));
 //		parameters.put("monthYear", data.get("monthYear"));
-		parameters.put("date", String.valueOf(data.get("date")));
+		parameters.put("date", data.get("date"));
 		double netSalaryVal = (double) data.get("netSalary");
 		String totalInWords = numberToWords.convertAmount(netSalaryVal);
 		parameters.put("netTotalInwords", totalInWords);
@@ -335,6 +353,9 @@ public class ManageEmployeeService {
 			byte[] logoBytes = org.springframework.util.StreamUtils.copyToByteArray(logoStream);
 			parameters.put("logoImage", logoBytes);
 //            logoStream.close();
+		} else {
+			parameters.put("logoImage", null);
+			System.out.println("Warning: logo.png not found at resource path location /static/logo.png");
 		}
 
 //		JRBeanCollectionDataSource earningsDS = new JRBeanCollectionDataSource((List<?>) data.get("earnings"));

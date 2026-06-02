@@ -80,7 +80,59 @@ public class InvoiceHeaderService {
 	MakePaymentService makePaymentService;
 
 	public List<InvoiceHeaderEntity> getAllInvoiceHeader() {
+
 		return invoiceHeaderRepo.findAll();
+	}
+
+	public Map<String, List<Map<String, Object>>> getGstFilteredSummaryData(LocalDate fromDate, LocalDate toDate) {
+		Specification<InvoiceHeaderEntity> salesSpec = Specification
+				.where(InvoiceHeaderSpec.invoiceTypeOfHeaderLike("SALES"))
+				.and(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate))
+				.and(InvoiceHeaderSpec.excludeCanceledInvoices());
+		List<InvoiceHeaderEntity> salesData = invoiceHeaderRepo.findAll(salesSpec,
+				Sort.by(Sort.Direction.DESC, "invoiceDate"));
+
+		Specification<InvoiceHeaderEntity> purchaseSpec = Specification
+				.where(InvoiceHeaderSpec.invoiceTypeOfHeaderLike("PURCHASE"))
+				.and(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate));
+		List<InvoiceHeaderEntity> purchaseData = invoiceHeaderRepo.findAll(purchaseSpec,
+				Sort.by(Sort.Direction.DESC, "invoiceDate"));
+
+		List<Map<String, Object>> formattedSales = salesData.stream().map(header -> {
+			Map<String, Object> map = new HashMap<>();
+			map.put("invoiceHeader", header);
+			map.put("invoiceDetails",
+					header.getInvoiceDetails() != null && !header.getInvoiceDetails().isEmpty()
+							? header.getInvoiceDetails()
+							: null);
+
+			Optional<PaymentDetailsEntity> pDetails = paymentDetailsRepo
+					.findByInvoiceHeader_InvoiceHeaderId(header.getInvoiceHeaderId());
+			map.put("paymentDetails", pDetails.orElse(null));
+
+			List<MakePaymentEntity> history = makePaymentRepo.findByHeaderId(header.getInvoiceHeaderId());
+			map.put("makePayment", !history.isEmpty() ? history.get(history.size() - 1) : null);
+			return map;
+		}).collect(Collectors.toList());
+
+		List<Map<String, Object>> formattedPurchases = purchaseData.stream().map(header -> {
+			Map<String, Object> map = new HashMap<>();
+			map.put("invoiceHeader", header);
+			map.put("invoiceDetails",
+					header.getInvoiceDetails() != null && !header.getInvoiceDetails().isEmpty()
+							? header.getInvoiceDetails()
+							: null);
+
+			Optional<PaymentDetailsEntity> pDetails = paymentDetailsRepo
+					.findByInvoiceHeader_InvoiceHeaderId(header.getInvoiceHeaderId());
+			map.put("paymentDetails", pDetails.orElse(null));
+			return map;
+		}).collect(Collectors.toList());
+
+		Map<String, List<Map<String, Object>>> finalResult = new HashMap<>();
+		finalResult.put("sales", formattedSales);
+		finalResult.put("purchases", formattedPurchases);
+		return finalResult;
 	}
 
 	public List<InvoiceHeaderEntity> searchInvoices(Long customerId, LocalDate fromDate, LocalDate toDate) {
@@ -96,7 +148,7 @@ public class InvoiceHeaderService {
 
 	// getall header,Invoicedetails,paymentDetail,makePayment
 	public List<Map<String, Object>> getAllInvoiceHeaderByTypeOfHeader(String typeOfHeader) {
-		List<InvoiceHeaderEntity> listOfData = invoiceHeaderRepo.findByTypeOfInvoiceHeader(typeOfHeader);
+		List<InvoiceHeaderEntity> listOfData = invoiceHeaderRepo.findAllByInvoiceTypeAndCurrentMonth(typeOfHeader);
 
 		List<Map<String, Object>> resultList = new ArrayList<>();
 
@@ -114,7 +166,7 @@ public class InvoiceHeaderService {
 			boolean hasInvoiceDetails = invoiceDetails != null && !invoiceDetails.isEmpty();
 			map.put("invoiceDetails", hasInvoiceDetails ? invoiceDetails : null);
 
-			PaymentDetailsEntity paymentDetails = null;
+			Optional<PaymentDetailsEntity> paymentDetails = null;
 			try {
 				paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
 			} catch (Exception e) {
@@ -177,7 +229,9 @@ public class InvoiceHeaderService {
 			List<InvoiceDetailsEntity> invoiceDetails = header.getInvoiceDetails();
 			map.put("invoiceDetails", (invoiceDetails != null && !invoiceDetails.isEmpty()) ? invoiceDetails : null);
 
-			PaymentDetailsEntity paymentDetails = null;
+			Optional<PaymentDetailsEntity> paymentDetails = null;
+//			 PaymentDetailsEntity paymentDetails=paymentDetailsOpt.get();
+
 			try {
 				paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
 			} catch (Exception e) {
@@ -205,7 +259,7 @@ public class InvoiceHeaderService {
 
 			String paymentStatus = "Not Received";
 			if (paymentDetails != null) {
-				BigDecimal netTotal = (paymentDetails.getNetTotal() != null) ? paymentDetails.getNetTotal()
+				BigDecimal netTotal = (paymentDetails.get().getNetTotal() != null) ? paymentDetails.get().getNetTotal()
 						: BigDecimal.ZERO;
 				BigDecimal balance = netTotal;
 
@@ -247,7 +301,8 @@ public class InvoiceHeaderService {
 			map.put("invoiceDetails", header.getInvoiceDetails());
 //		PaymentDetailsEntity paymentDetails = paymentDetailsRepo.findByInvoiceHeaderId(headerId)
 //	            .orElse(null);
-			PaymentDetailsEntity paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
+			Optional<PaymentDetailsEntity> paymentDetails = paymentDetailsRepo
+					.findByInvoiceHeader_InvoiceHeaderId(headerId);
 //					.orElseThrow(() -> new RuntimeException("Payment Details not found for header id: " + headerId));
 
 //			PaymentDetailsEntity paymentDetails = null;
@@ -272,7 +327,8 @@ public class InvoiceHeaderService {
 			map.put("makePayment", latestPayment);
 
 			String paymentStatus = "Not Received";
-			BigDecimal netTotal = paymentDetails.getNetTotal() != null ? paymentDetails.getNetTotal() : BigDecimal.ZERO;
+			BigDecimal netTotal = paymentDetails.get().getNetTotal() != null ? paymentDetails.get().getNetTotal()
+					: BigDecimal.ZERO;
 			BigDecimal balance = netTotal;
 			if (latestPayment != null && latestPayment.getBalanceAmount() != null) {
 				balance = latestPayment.getBalanceAmount();
@@ -529,7 +585,8 @@ public class InvoiceHeaderService {
 
 		InvoiceHeaderEntity saved = invoiceHeaderRepo.save(existing);
 
-		PaymentDetailsEntity payment = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderid);
+		Optional<PaymentDetailsEntity> payment = paymentDetailsRepo
+				.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderid);
 		if (payment != null) {
 			paymentDetailsService.calculateSummary(invoiceHeaderid);
 		}
@@ -849,9 +906,10 @@ public class InvoiceHeaderService {
 
 //				double totalGross = 0;
 
-				PaymentDetailsEntity paymentOpt = paymentDetailsRepo
+				Optional<PaymentDetailsEntity> paymentOptions = paymentDetailsRepo
 						.findByInvoiceHeader_InvoiceHeaderId(invoice.getInvoiceHeaderId());
 
+				PaymentDetailsEntity paymentOpt = paymentOptions.get();
 				if (paymentOpt != null) {
 					gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
 					gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;
@@ -982,9 +1040,9 @@ public class InvoiceHeaderService {
 //					gst = p.getTotalGst() != null ? p.getTotalGst().doubleValue() : 0;
 //				}
 
-				PaymentDetailsEntity paymentOpt = paymentDetailsRepo
+				Optional<PaymentDetailsEntity> paymentOptional = paymentDetailsRepo
 						.findByInvoiceHeader_InvoiceHeaderId(invoice.getInvoiceHeaderId());
-
+				PaymentDetailsEntity paymentOpt = paymentOptional.get();
 				gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
 				gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;
 				balance = paymentOpt.getBalanceAmount() != null ? paymentOpt.getBalanceAmount() : BigDecimal.ZERO;
@@ -1030,19 +1088,25 @@ public class InvoiceHeaderService {
 		}
 	}
 
-	public List<PaymentDetailsEntity> getGstReportSummary() {
+	public List<PaymentDetailsEntity> getGstReportSummaryFiltered(LocalDate fromDate, LocalDate toDate) {
+		LocalDate finalFromDate = fromDate;
+		LocalDate finalToDate = toDate;
 
-		PaymentDetailsEntity totalSales = calculateGstTotal("SALES", "Total Sales");
+		if (finalFromDate == null && finalToDate == null) {
+			LocalDate today = LocalDate.now();
+			finalFromDate = today.withDayOfMonth(1);
+			finalToDate = today.withDayOfMonth(today.lengthOfMonth());
+		}
 
-		PaymentDetailsEntity totalPurchase = calculateGstTotal("PURCHASE", "Total Purchase");
+		PaymentDetailsEntity totalSales = calculateGstTotalFiltered("SALES", "Total Sales", finalFromDate, finalToDate);
+		PaymentDetailsEntity totalPurchase = calculateGstTotalFiltered("PURCHASE", "Total Purchase", finalFromDate,
+				finalToDate);
 
 		PaymentDetailsEntity netGst = new PaymentDetailsEntity();
 		netGst.setTypeofPaymentDetails("Net GST");
-
 		netGst.setCgst(totalSales.getCgst().subtract(totalPurchase.getCgst()));
 		netGst.setSgst(totalSales.getSgst().subtract(totalPurchase.getSgst()));
 		netGst.setIgst(totalSales.getIgst().subtract(totalPurchase.getIgst()));
-
 		netGst.setTotalGst(netGst.getCgst().add(netGst.getSgst()).add(netGst.getIgst()));
 
 		List<PaymentDetailsEntity> result = new ArrayList<>();
@@ -1053,21 +1117,31 @@ public class InvoiceHeaderService {
 		return result;
 	}
 
-	private PaymentDetailsEntity calculateGstTotal(String type, String label) {
+	private PaymentDetailsEntity calculateGstTotalFiltered(String type, String label, LocalDate fromDate,
+			LocalDate toDate) {
+		Specification<InvoiceHeaderEntity> spec = Specification.where(InvoiceHeaderSpec.invoiceTypeOfHeaderLike(type))
+				.and(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate));
 
-		List<PaymentDetailsEntity> list = paymentDetailsRepo.findByTypeofPaymentDetails(type);
+		if ("SALES".equalsIgnoreCase(type)) {
+			spec = spec.and(InvoiceHeaderSpec.excludeCanceledInvoices());
+		}
+
+		List<InvoiceHeaderEntity> headerList = invoiceHeaderRepo.findAll(spec);
 
 		BigDecimal cgst = BigDecimal.ZERO;
 		BigDecimal sgst = BigDecimal.ZERO;
 		BigDecimal igst = BigDecimal.ZERO;
 
-		for (PaymentDetailsEntity p : list) {
-			if (p.getCgst() != null)
-				cgst = cgst.add(p.getCgst());
-			if (p.getSgst() != null)
-				sgst = sgst.add(p.getSgst());
-			if (p.getIgst() != null)
-				igst = igst.add(p.getIgst());
+		for (InvoiceHeaderEntity header : headerList) {
+			PaymentDetailsEntity p = header.getPaymentDetails();
+			if (p != null) {
+				if (p.getCgst() != null)
+					cgst = cgst.add(p.getCgst());
+				if (p.getSgst() != null)
+					sgst = sgst.add(p.getSgst());
+				if (p.getIgst() != null)
+					igst = igst.add(p.getIgst());
+			}
 		}
 
 		PaymentDetailsEntity summary = new PaymentDetailsEntity();
@@ -1080,11 +1154,65 @@ public class InvoiceHeaderService {
 		return summary;
 	}
 
-	public ByteArrayInputStream generateCombinedGstExcel() throws IOException {
+//	public List<PaymentDetailsEntity> getGstReportSummary() {
+//
+//		PaymentDetailsEntity totalSales = calculateGstTotal("SALES", "Total Sales");
+//
+//		PaymentDetailsEntity totalPurchase = calculateGstTotal("PURCHASE", "Total Purchase");
+//
+//		PaymentDetailsEntity netGst = new PaymentDetailsEntity();
+//		netGst.setTypeofPaymentDetails("Net GST");
+//
+//		netGst.setCgst(totalSales.getCgst().subtract(totalPurchase.getCgst()));
+//		netGst.setSgst(totalSales.getSgst().subtract(totalPurchase.getSgst()));
+//		netGst.setIgst(totalSales.getIgst().subtract(totalPurchase.getIgst()));
+//
+//		netGst.setTotalGst(netGst.getCgst().add(netGst.getSgst()).add(netGst.getIgst()));
+//
+//		List<PaymentDetailsEntity> result = new ArrayList<>();
+//		result.add(totalSales);
+//		result.add(totalPurchase);
+//		result.add(netGst);
+//
+//		return result;
+//	}
+//
+//	private PaymentDetailsEntity calculateGstTotal(String type, String label) {
+//
+//		List<PaymentDetailsEntity> list = paymentDetailsRepo.findByTypeofPaymentDetails(type);
+//
+//		BigDecimal cgst = BigDecimal.ZERO;
+//		BigDecimal sgst = BigDecimal.ZERO;
+//		BigDecimal igst = BigDecimal.ZERO;
+//
+//		for (PaymentDetailsEntity p : list) {
+//			if (p.getCgst() != null)
+//				cgst = cgst.add(p.getCgst());
+//			if (p.getSgst() != null)
+//				sgst = sgst.add(p.getSgst());
+//			if (p.getIgst() != null)
+//				igst = igst.add(p.getIgst());
+//		}
+//
+//		PaymentDetailsEntity summary = new PaymentDetailsEntity();
+//		summary.setTypeofPaymentDetails(label);
+//		summary.setCgst(cgst);
+//		summary.setSgst(sgst);
+//		summary.setIgst(igst);
+//		summary.setTotalGst(cgst.add(sgst).add(igst));
+//
+//		return summary;
+//	}
 
-		List<InvoiceHeaderEntity> salesList = invoiceHeaderRepo.findByTypeOfInvoiceHeader("SALES");
-		List<InvoiceHeaderEntity> purchaseList = invoiceHeaderRepo.findByTypeOfInvoiceHeader("PURCHASE");
+	public ByteArrayInputStream generateCombinedGstExcel(LocalDate fromDate, LocalDate toDate) throws IOException {
+//
+//		List<InvoiceHeaderEntity> salesList = invoiceHeaderRepo.findByTypeOfInvoiceHeader("SALES");
+//		List<InvoiceHeaderEntity> purchaseList = invoiceHeaderRepo.findByTypeOfInvoiceHeader("PURCHASE");
 
+		List<InvoiceHeaderEntity> salesList = invoiceHeaderRepo.findByTypeOfInvoiceHeaderAndDateRange("SALES", fromDate,
+				toDate);
+		List<InvoiceHeaderEntity> purchaseList = invoiceHeaderRepo.findByTypeOfInvoiceHeaderAndDateRange("PURCHASE",
+				fromDate, toDate);
 		try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 
 			Sheet sheet = workbook.createSheet("GST REPORT");
@@ -1122,11 +1250,18 @@ public class InvoiceHeaderService {
 //					gross = p.getGrossAmount() != null ? p.getGrossAmount().doubleValue() : 0;
 //					gst = p.getTotalGst() != null ? p.getTotalGst().doubleValue() : 0;
 //				}
-				PaymentDetailsEntity paymentOpt = paymentDetailsRepo
+				Optional<PaymentDetailsEntity> payment = paymentDetailsRepo
 						.findByInvoiceHeader_InvoiceHeaderId(invoice.getInvoiceHeaderId());
 
-				gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
-				gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;
+				if (payment.isPresent()) {
+					PaymentDetailsEntity paymentOpt = payment.get();
+					gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
+					gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;
+
+				} else {
+					gross = 0;
+					gst = 0;
+				}
 
 				double cgst = gst / 2;
 				double sgst = gst / 2;
@@ -1180,9 +1315,9 @@ public class InvoiceHeaderService {
 //					gst = p.getTotalGst() != null ? p.getTotalGst().doubleValue() : 0;
 //				}
 
-				PaymentDetailsEntity paymentOpt = paymentDetailsRepo
+				Optional<PaymentDetailsEntity> paymentOptional = paymentDetailsRepo
 						.findByInvoiceHeader_InvoiceHeaderId(invoice.getInvoiceHeaderId());
-
+				PaymentDetailsEntity paymentOpt = paymentOptional.get();
 				gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
 				gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;
 

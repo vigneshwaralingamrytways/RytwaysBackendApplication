@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -51,8 +52,8 @@ public class PaymentDetailsService {
 		BigDecimal totalBuyingPrice = invoiceDetailsRepo.getTotalBuyingPriceByHeaderId(headerID);
 		BigDecimal totalMarginPrice = invoiceDetailsRepo.getTotalMarginAmountByHeaderId(headerID);
 //		 
-		PaymentDetailsEntity existPaymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerID);
-
+		Optional<PaymentDetailsEntity>  existPaymentDetailsOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerID);
+		PaymentDetailsEntity existPaymentDetails=existPaymentDetailsOpt.get();
 		PaymentDetailsEntity paymentDetail = (existPaymentDetails != null) ? existPaymentDetails
 				: new PaymentDetailsEntity();
 		paymentDetail.setInvoiceHeader(header);
@@ -112,7 +113,7 @@ public class PaymentDetailsService {
 		return "Payment Details deleted successfully. Id: " + id;
 	}
 
-	public PaymentDetailsEntity getPaymentByInvoiceHeaderId(Long invoiceHeaderId) {
+	public Optional<PaymentDetailsEntity>  getPaymentByInvoiceHeaderId(Long invoiceHeaderId) {
 
 		return paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderId);
 //				.orElseThrow(() -> new RuntimeException("Payment Details not found for header id: " + invoiceHeaderId));
@@ -166,9 +167,9 @@ public class PaymentDetailsService {
 		BigDecimal netTotal = grossAmount.add(totalGst);
 
 //	 
-		PaymentDetailsEntity payment = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
+		Optional<PaymentDetailsEntity>  paymentOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
 //		 
-
+		PaymentDetailsEntity 	payment=	paymentOpt.get();
 		boolean isNew = (payment == null);
 
 		if (isNew) {

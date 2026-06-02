@@ -37,7 +37,6 @@ public class InvoiceHeaderController {
 	public List<InvoiceHeaderEntity> searchInvoices(@RequestBody Map<String, Object> payload) {
 		Long customerId = payload.get("customerId") != null ? Long.valueOf(payload.get("customerId").toString()) : null;
 
-		 
 		LocalDate fromDate = null;
 		if (payload.get("fromDate") != null && !payload.get("fromDate").toString().isEmpty()) {
 			fromDate = LocalDate.parse(payload.get("fromDate").toString());
@@ -49,7 +48,6 @@ public class InvoiceHeaderController {
 		}
 
 		return invoiceHeaderService.searchInvoices(customerId, fromDate, toDate);
-	
 
 	}
 
@@ -169,15 +167,54 @@ public class InvoiceHeaderController {
 				.body(new InputStreamResource(in));
 	}
 
-	@GetMapping("/gstReport")
-	public List<PaymentDetailsEntity> getGstReport() {
-		return invoiceHeaderService.getGstReportSummary();
+	@PostMapping("/gstReport")
+	public List<PaymentDetailsEntity> getGstReport(@RequestBody Map<String, Object> payload) {
+		LocalDate fromDate = null;
+		if (payload.get("fromDate") != null && !payload.get("fromDate").toString().trim().isEmpty()) {
+			fromDate = LocalDate.parse(payload.get("fromDate").toString().trim());
+		}
+
+		LocalDate toDate = null;
+		if (payload.get("toDate") != null && !payload.get("toDate").toString().trim().isEmpty()) {
+			toDate = LocalDate.parse(payload.get("toDate").toString().trim());
+		}
+
+		return invoiceHeaderService.getGstReportSummaryFiltered(fromDate, toDate);
 	}
 
-	@GetMapping("/download/excel/combinedGstReport")
-	public ResponseEntity<InputStreamResource> downloadCombinedGstReport() throws IOException {
+//	@GetMapping("/gstReport")
+//	public List<PaymentDetailsEntity> getGstReport() {
+//		return invoiceHeaderService.getGstReportSummary();
+//	}
 
-		ByteArrayInputStream in = invoiceHeaderService.generateCombinedGstExcel();
+//	@GetMapping("/download/excel/combinedGstReport")
+//	public ResponseEntity<InputStreamResource> downloadCombinedGstReport() throws IOException {
+//
+//		ByteArrayInputStream in = invoiceHeaderService.generateCombinedGstExcel();
+//
+//		HttpHeaders headers = new HttpHeaders();
+//		headers.add("Content-Disposition", "attachment; filename=Combined_GST_Report.xlsx");
+//
+//		return ResponseEntity.ok().headers(headers)
+//				.contentType(
+//						MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
+//				.body(new InputStreamResource(in));
+//	}
+	@PostMapping("/download/excel/combinedGstReport")
+	public ResponseEntity<InputStreamResource> downloadCombinedGstReport(@RequestBody Map<String, String> payload)
+			throws IOException {
+
+		LocalDate start = null;
+		if (payload.get("fromDate") != null && !payload.get("fromDate").trim().isEmpty()) {
+			start = LocalDate.parse(payload.get("fromDate").trim());
+		}
+
+		LocalDate end = null;
+		if (payload.get("toDate") != null && !payload.get("toDate").trim().isEmpty()) {
+			end = LocalDate.parse(payload.get("toDate").trim());
+		}
+
+		ByteArrayInputStream in = invoiceHeaderService.generateCombinedGstExcel(start, end);
 
 		HttpHeaders headers = new HttpHeaders();
 		headers.add("Content-Disposition", "attachment; filename=Combined_GST_Report.xlsx");
@@ -197,6 +234,24 @@ public class InvoiceHeaderController {
 	public ResponseEntity<List<Map<String, BigDecimal>>> getSalesAgingReport(@PathVariable String referenceType) {
 		List<Map<String, BigDecimal>> report = invoiceHeaderService.getSalesAgingReport(referenceType);
 		return ResponseEntity.ok(report);
+	}
+
+	@PostMapping("/getGstFilteredData")
+	public ResponseEntity<Map<String, List<Map<String, Object>>>> getGstFilteredData(
+			@RequestBody Map<String, Object> payload) {
+		LocalDate fromDate = null;
+		if (payload.get("fromDate") != null && !payload.get("fromDate").toString().trim().isEmpty()) {
+			fromDate = LocalDate.parse(payload.get("fromDate").toString().trim());
+		}
+
+		LocalDate toDate = null;
+		if (payload.get("toDate") != null && !payload.get("toDate").toString().isEmpty()) {
+			toDate = LocalDate.parse(payload.get("toDate").toString().trim());
+		}
+
+		Map<String, List<Map<String, Object>>> filteredData = invoiceHeaderService.getGstFilteredSummaryData(fromDate,
+				toDate);
+		return new ResponseEntity<>(filteredData, HttpStatus.OK);
 	}
 
 }

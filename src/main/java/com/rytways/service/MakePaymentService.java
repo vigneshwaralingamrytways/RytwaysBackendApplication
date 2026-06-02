@@ -1,24 +1,21 @@
 package com.rytways.service;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import javax.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.method.P;
 import org.springframework.stereotype.Service;
 
 import com.rytways.model.BankTransactionDetailsEntity;
-import com.rytways.model.InvoiceHeaderEntity;
 import com.rytways.model.MakePaymentEntity;
 import com.rytways.model.ManageExpenseEntity;
 import com.rytways.model.PaymentDetailsEntity;
 import com.rytways.repository.BankTransactionDetailsRepo;
-
 import com.rytways.repository.InvoiceHeaderRepo;
 import com.rytways.repository.MakePaymentRepo;
 import com.rytways.repository.ManageExpenseRepo;
@@ -184,8 +181,9 @@ public class MakePaymentService {
 			BigDecimal totalCurrentPayment = amount.add(tds);
 
 //			makePayment.setPaymentDate(LocalDate.now());
-			PaymentDetailsEntity paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(referenceId);
-
+			Optional<PaymentDetailsEntity> paymentDetailsOpt = paymentDetailsRepo
+					.findByInvoiceHeader_InvoiceHeaderId(referenceId);
+			PaymentDetailsEntity paymentDetails = paymentDetailsOpt.get();
 			if (paymentDetails == null) {
 				throw new RuntimeException("Payment details not found");
 			}
@@ -272,8 +270,8 @@ public class MakePaymentService {
 			makePaymentRepo.save(payment);
 		} else if (type.equalsIgnoreCase("PURCHASE") || type.equalsIgnoreCase("SALES")) {
 
-			PaymentDetailsEntity paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(referenceId);
-
+			Optional<PaymentDetailsEntity> paymentDetailsOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(referenceId);
+			PaymentDetailsEntity paymentDetails=paymentDetailsOpt.get();
 			BigDecimal newPaidAmt = (newPayment.getAmount() != null ? newPayment.getAmount() : BigDecimal.ZERO)
 					.add(newPayment.getTds() != null ? newPayment.getTds() : BigDecimal.ZERO);
 			BigDecimal oldPaidAmt = payment.getPaidAmount() != null ? payment.getPaidAmount() : BigDecimal.ZERO;
@@ -362,7 +360,9 @@ public class MakePaymentService {
 				|| "PURCHASE".equalsIgnoreCase(payment.getPaymentType())) {
 			System.out.println("comes for delete in sales if block");
 
-			PaymentDetailsEntity paymentDetails = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(HeaderId);
+			Optional<PaymentDetailsEntity >paymentDetailsOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(HeaderId);
+			
+			PaymentDetailsEntity paymentDetails=paymentDetailsOpt.get();
 			BigDecimal paidamount = payment.getPaidAmount() != null ? payment.getPaidAmount() : BigDecimal.ZERO;
 			BigDecimal cumAmount = payment.getCumulativePaidAmount() != null ? payment.getCumulativePaidAmount()
 					: BigDecimal.ZERO;

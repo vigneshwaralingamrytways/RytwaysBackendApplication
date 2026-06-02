@@ -21,7 +21,7 @@ public interface PaymentDetailsRepo extends JpaRepository<PaymentDetailsEntity, 
 
 	List<PaymentDetailsEntity> findByTypeofPaymentDetails(String typeofPaymentDetails);
 
-	PaymentDetailsEntity findByInvoiceHeader_InvoiceHeaderId(Long invoiceHeaderId);
+	Optional<PaymentDetailsEntity>  findByInvoiceHeader_InvoiceHeaderId(Long invoiceHeaderId);
 
 	@Query("SELECT SUM(pd.balanceAmount) FROM PaymentDetailsEntity pd " + "JOIN pd.invoiceHeader i "
 			+ "WHERE i.typeOfInvoiceHeader = :type")

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -58,11 +59,15 @@ public class ProjectBillService {
 	}
 
 	public ProjectBillEntity createBill(ProjectBillEntity projectBill) {
-		PaymentDetailsEntity payment = paymentDetailsRepo
+		Optional<PaymentDetailsEntity> paymentOpt = paymentDetailsRepo
 				.findByInvoiceHeader_InvoiceHeaderId(projectBill.getInvoiceHeaderId());
 //				.orElseThrow(() -> new RuntimeException(
 //						"Payment details not found for Invoice ID: " + projectBill.getInvoiceHeaderId()));
 
+		
+		
+		PaymentDetailsEntity	payment=paymentOpt.get();
+		
 		BigDecimal grossAmount = payment.getGrossAmount() != null ? payment.getGrossAmount() : BigDecimal.ZERO;
 		BigDecimal oldUtlizedMount = payment.getUtilizedAmount() != null ? payment.getUtilizedAmount()
 				: BigDecimal.ZERO;
@@ -115,8 +120,11 @@ public class ProjectBillService {
 				.orElseThrow(() -> new RuntimeException("Bill not found with ID: " + request.getBillId()));
 		ManageProject project = manageProjectRepo.findById(request.getProjectId())
 				.orElseThrow(() -> new RuntimeException("Project not found"));
-		PaymentDetailsEntity payment = paymentDetailsRepo
+		Optional<PaymentDetailsEntity> paymentOpt = paymentDetailsRepo
 				.findByInvoiceHeader_InvoiceHeaderId(request.getInvoiceHeaderId());
+		
+		PaymentDetailsEntity payment=paymentOpt.get();
+		
 		if (payment == null) {
 			throw new RuntimeException("Payment details not found for this Invoice");
 		}
