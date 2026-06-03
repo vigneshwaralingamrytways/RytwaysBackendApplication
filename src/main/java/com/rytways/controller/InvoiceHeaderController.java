@@ -56,9 +56,13 @@ public class InvoiceHeaderController {
 		return new ResponseEntity<>(invoiceHeaderService.getAllInvoiceHeader(), HttpStatus.OK);
 	}
 
-	@GetMapping("/getAll/{typeOfInvoiceHeader}")
-	public ResponseEntity<List<Map<String, Object>>> getAllByTypeOfHeader(@PathVariable String typeOfInvoiceHeader) {
-		List<Map<String, Object>> data = invoiceHeaderService.getAllInvoiceHeaderByTypeOfHeader(typeOfInvoiceHeader);
+	@PostMapping("/getAll")
+	public ResponseEntity<List<Map<String, Object>>> getAllByTypeOfHeader(@RequestBody Map<String, String> map) {
+
+		String typeOfInvoiceHeader = map.get("type");
+		String isFilter = map.get("isFilter");
+		List<Map<String, Object>> data = invoiceHeaderService.getAllInvoiceHeaderByTypeOfHeader(typeOfInvoiceHeader,
+				isFilter);
 		System.out.println(" list of invoice:" + data);
 		return new ResponseEntity<>(data, HttpStatus.OK);
 	}

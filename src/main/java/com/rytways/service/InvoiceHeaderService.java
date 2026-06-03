@@ -147,8 +147,14 @@ public class InvoiceHeaderService {
 	}
 
 	// getall header,Invoicedetails,paymentDetail,makePayment
-	public List<Map<String, Object>> getAllInvoiceHeaderByTypeOfHeader(String typeOfHeader) {
-		List<InvoiceHeaderEntity> listOfData = invoiceHeaderRepo.findAllByInvoiceTypeAndCurrentMonth(typeOfHeader);
+	public List<Map<String, Object>> getAllInvoiceHeaderByTypeOfHeader(String typeOfHeader, String isFilter) {
+		List<InvoiceHeaderEntity> listOfData = null;
+		if (isFilter.equalsIgnoreCase("NO")) {
+			listOfData = invoiceHeaderRepo.findAllByInvoiceTypeAndCurrentMonth(typeOfHeader);
+
+		} else {
+			listOfData = invoiceHeaderRepo.findByTypeOfInvoiceHeader(typeOfHeader);
+		}
 
 		List<Map<String, Object>> resultList = new ArrayList<>();
 
