@@ -915,7 +915,7 @@ public class InvoiceHeaderService {
 				Optional<PaymentDetailsEntity> paymentOptions = paymentDetailsRepo
 						.findByInvoiceHeader_InvoiceHeaderId(invoice.getInvoiceHeaderId());
 
-				PaymentDetailsEntity paymentOpt = paymentOptions.get();
+				PaymentDetailsEntity paymentOpt = paymentOptions.orElse(null);
 				if (paymentOpt != null) {
 					gross = paymentOpt.getGrossAmount() != null ? paymentOpt.getGrossAmount().doubleValue() : 0;
 					gst = paymentOpt.getTotalGst() != null ? paymentOpt.getTotalGst().doubleValue() : 0;

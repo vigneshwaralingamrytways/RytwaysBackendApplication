@@ -52,8 +52,10 @@ public class PaymentDetailsService {
 		BigDecimal totalBuyingPrice = invoiceDetailsRepo.getTotalBuyingPriceByHeaderId(headerID);
 		BigDecimal totalMarginPrice = invoiceDetailsRepo.getTotalMarginAmountByHeaderId(headerID);
 //		 
-		Optional<PaymentDetailsEntity>  existPaymentDetailsOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerID);
-		PaymentDetailsEntity existPaymentDetails=existPaymentDetailsOpt.get();
+		Optional<PaymentDetailsEntity> existPaymentDetailsOpt = paymentDetailsRepo
+				.findByInvoiceHeader_InvoiceHeaderId(headerID);
+		PaymentDetailsEntity existPaymentDetails = existPaymentDetailsOpt.get();
+
 		PaymentDetailsEntity paymentDetail = (existPaymentDetails != null) ? existPaymentDetails
 				: new PaymentDetailsEntity();
 		paymentDetail.setInvoiceHeader(header);
@@ -113,7 +115,7 @@ public class PaymentDetailsService {
 		return "Payment Details deleted successfully. Id: " + id;
 	}
 
-	public Optional<PaymentDetailsEntity>  getPaymentByInvoiceHeaderId(Long invoiceHeaderId) {
+	public Optional<PaymentDetailsEntity> getPaymentByInvoiceHeaderId(Long invoiceHeaderId) {
 
 		return paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(invoiceHeaderId);
 //				.orElseThrow(() -> new RuntimeException("Payment Details not found for header id: " + invoiceHeaderId));
@@ -167,16 +169,22 @@ public class PaymentDetailsService {
 		BigDecimal netTotal = grossAmount.add(totalGst);
 
 //	 
-		Optional<PaymentDetailsEntity>  paymentOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
+		Optional<PaymentDetailsEntity> paymentOpt = paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(headerId);
 //		 
-		PaymentDetailsEntity 	payment=	paymentOpt.get();
-		boolean isNew = (payment == null);
 
-		if (isNew) {
-			payment = new PaymentDetailsEntity();
-			payment.setInvoiceHeader(header);
-			payment.setAdvance(BigDecimal.ZERO);
-		}
+//		boolean isNew = (paymentOpt.isPresent());
+//
+//		if (isNew) {
+//			payment = new PaymentDetailsEntity();
+//			payment.setInvoiceHeader(header);
+//			payment.setAdvance(BigDecimal.ZERO);
+//		}
+		PaymentDetailsEntity payment = paymentOpt.orElseGet(() -> {
+			PaymentDetailsEntity newPayment = new PaymentDetailsEntity();
+			newPayment.setInvoiceHeader(header);
+			newPayment.setAdvance(BigDecimal.ZERO);
+			return newPayment;
+		});
 		payment.setGrossAmount(grossAmount);
 		payment.setCgst(cgst);
 		payment.setSgst(sgst);
@@ -228,6 +236,7 @@ public class PaymentDetailsService {
 
 		for (InvoiceDetailsEntity item : items) {
 			BigDecimal OneItemGrossAmount = item.getAmount().multiply(BigDecimal.valueOf(item.getQuantity()));
+//			BigDecimal OneItemGrossAmount = item.getBuyingPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
 
 			grossAmount = grossAmount.add(OneItemGrossAmount);
 			BigDecimal OneItemTaxAmt = OneItemGrossAmount.multiply(BigDecimal.valueOf(item.getTax()))
