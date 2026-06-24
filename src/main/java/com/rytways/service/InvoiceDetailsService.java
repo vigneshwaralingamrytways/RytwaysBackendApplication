@@ -123,9 +123,9 @@ public class InvoiceDetailsService {
 //			invoiceDetails.setMarginAmount(invoiceDetails.getAmount());
 //		}
 		if (invoiceDetails.getServiceTypeId() != null && !invoiceDetails.getServiceTypeId().equals(3L)) {
-			invoiceDetails.setBuyingPrice(invoiceDetails.getAmount());
-			invoiceDetails.setMarginAmount(BigDecimal.ZERO);
-		}
+			invoiceDetails.setMarginAmount(invoiceDetails.getAmount());
+			invoiceDetails.setBuyingPrice(BigDecimal.ZERO);
+		} 
 		System.out.println("Header ID before save: " + invoiceDetails.getInvoiceHeaderId());
 		if (invoiceDetails.getInvoiceHeaderId() != null) {
 			InvoiceHeaderEntity header = invoiceHeaderRepo.findById(invoiceDetails.getInvoiceHeaderId())
@@ -172,8 +172,8 @@ public class InvoiceDetailsService {
 			existing.setMarginAmount(request.getMarginAmount() != null ? request.getMarginAmount() : BigDecimal.ZERO);
 			existing.setBuyingPrice(request.getBuyingPrice() != null ? request.getBuyingPrice() : BigDecimal.ZERO);
 		} else {
-			existing.setMarginAmount(BigDecimal.ZERO);
-			existing.setBuyingPrice(request.getAmount() != null ? request.getAmount() : BigDecimal.ZERO);
+			existing.setBuyingPrice(BigDecimal.ZERO);
+			existing.setMarginAmount(request.getAmount() != null ? request.getAmount() : BigDecimal.ZERO);
 		}
 		existing.setServiceTypeId(request.getServiceTypeId());
 

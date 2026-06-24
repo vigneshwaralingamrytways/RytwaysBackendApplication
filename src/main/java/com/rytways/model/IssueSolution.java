@@ -20,52 +20,47 @@ import lombok.Setter;
 public class IssueSolution extends BaseEntity {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY, generator = "native")
+	@GeneratedValue(strategy = GenerationType.AUTO, generator = "native")
 	@GenericGenerator(name = "native", strategy = "native")
 	private long issueId;
 
 	private String issueType;
 
 	private Long functionActivityId;
-	
+
 	private Long releaseTrackId;
 
 	@Lob
 	private String currentProblem;
-	
+
 	@Lob
 	private String currentDetails; // Blue Print
-	
+
 	@Lob
 	private String controls;
-	
+
 	@Lob
-	private String manageObjective;  // Blue Print
+	private String manageObjective; // Blue Print
 
 	@Lob
 	private String solution;
-	
+
 	@Lob
 	private String incoming; // Blue Print
-	
+
 	@Lob
 	private String dataPoints;
-	
+
 	@Lob
 	private String outGoing; // Blue Print
 
 	private String issueStatus;
-	
+
 	@Lob
 	private String issueNotes;
-	
-	@Transient
-	private List<IssueSolutionComments> commentList;
 
 	@Transient
-    private String commentType;
+	private List<IssueSolutionComments> commentList;
 	
-	 @Transient
-    private List<String> commentTypeNotIn;
 
 }

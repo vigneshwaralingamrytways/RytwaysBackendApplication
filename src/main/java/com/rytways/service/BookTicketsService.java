@@ -2,7 +2,7 @@ package com.rytways.service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,8 +28,11 @@ public class BookTicketsService {
 	private long sequence = 1000;
 
 	private void validateExpectedTime(LocalDateTime expectedTime) {
-		LocalDateTime now = LocalDateTime.now();
-		if (expectedTime != null && expectedTime.isBefore(now)) {
+		LocalDateTime now = LocalDateTime.now( );
+
+		System.out.println("Expected Time : " + expectedTime);
+		System.out.println("Current IST   : " + now);
+		if (expectedTime != null && !expectedTime.isBefore(now)) {
 			throw new RuntimeException("Expected time cannot be in the past. Current time: " + now);
 		}
 	}
@@ -38,7 +41,7 @@ public class BookTicketsService {
 		LocalDateTime today = LocalDateTime.now();
 //		ticket.setTicketDate(today);
 
-		validateExpectedTime(ticket.getExpectedTime());
+//		validateExpectedTime(ticket.getExpectedTime());
 		sequence++;
 
 		String datePart = today.getYear() + String.format("%02d", today.getMonthValue())
@@ -61,7 +64,7 @@ public class BookTicketsService {
 		Optional<BookTicketsEntity> optionalTicket = bookTicketRepo.findById(id);
 
 		if (optionalTicket.isPresent()) {
-			validateExpectedTime(updatedTicket.getExpectedTime());
+//			validateExpectedTime(updatedTicket.getExpectedTime());
 
 			BookTicketsEntity existingTicket = optionalTicket.get();
 

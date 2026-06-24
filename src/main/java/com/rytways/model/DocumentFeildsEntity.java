@@ -33,7 +33,6 @@ public class DocumentFeildsEntity extends BaseEntity {
 	@JsonIgnore
 //	@JsonIgnoreProperties("documentsFeilds")
 	@JoinColumn(name = "document_id", nullable = false, insertable = false, updatable = false)
-
 	private DocumentEntity documentEntity;
 
 }

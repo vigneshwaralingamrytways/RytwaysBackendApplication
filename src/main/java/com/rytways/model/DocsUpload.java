@@ -30,7 +30,7 @@ import lombok.Setter;
 public class DocsUpload extends BaseEntity {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO, generator = "native")
+	@GeneratedValue(strategy = GenerationType.IDENTITY, generator = "native")
 	// @GenericGenerator(name = "native", strategy = "native")
 	// @Column(name = "orderId", updatable = false, nullable = false)
 	private int docsId;

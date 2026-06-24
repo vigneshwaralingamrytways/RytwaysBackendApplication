@@ -135,10 +135,10 @@ public class InvoiceHeaderService {
 		return finalResult;
 	}
 
-	public List<InvoiceHeaderEntity> searchInvoices(Long customerId, LocalDate fromDate, LocalDate toDate) {
+	public List<InvoiceHeaderEntity> searchInvoices(  LocalDate fromDate, LocalDate toDate) {
 
-		Specification<InvoiceHeaderEntity> spec = Specification.where(InvoiceHeaderSpec.customerIdEquals(customerId))
-				.and(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate))
+		Specification<InvoiceHeaderEntity> spec = Specification.where
+				(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate))
 				.and(InvoiceHeaderSpec.invoiceTypeOfHeaderLike("SALES"))
 				.and(InvoiceHeaderSpec.excludeCanceledInvoices());
 		Sort sort = Sort.by(Sort.Direction.DESC, "invoiceDate");

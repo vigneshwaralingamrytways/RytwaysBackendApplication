@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.rytways.model.ManageCustomerEntity;
@@ -45,7 +46,7 @@ public class ManageCustomerService {
 	}
 
 	public List<ManageCustomerEntity> getAllCustomers() {
-		return manageCustomerRepo.findAll();
+	    return manageCustomerRepo.findAll(Sort.by(Sort.Direction.ASC, "customerName"));
 	}
 
 	public void deleteCustomer(Long id) {

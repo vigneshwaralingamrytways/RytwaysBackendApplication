@@ -8,9 +8,14 @@ import java.util.stream.Collectors;
 import javax.persistence.EntityNotFoundException;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestTemplate;
 
 import com.rytways.dto.FunctionWithProcessDTO;
 import com.rytways.dto.LoadOptionsDto;
@@ -31,7 +36,7 @@ import com.rytways.repository.UserRepository;
 @Service
 @Transactional
 public class ActivityMasterService {
-
+	
 	@Autowired
 	private ActivityMasterRepo activityMasterRepo;
 
@@ -302,9 +307,10 @@ public class ActivityMasterService {
 		return dtoList;
 	}
 
-	public ActivityMaster findActivityById(long activityId) {
+	
 
-		return activityMasterRepo.findById(activityId).orElse(null);
+	public ActivityMaster findActivityById(long activityId) {
+ 		return activityMasterRepo.findById(activityId).orElse(null);
 	}
 
 	public ActivityMaster updateActivityMaster(ActivityMaster doc) {

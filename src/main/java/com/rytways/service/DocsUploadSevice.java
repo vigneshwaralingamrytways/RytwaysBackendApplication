@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import javax.transaction.Transactional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -174,17 +176,19 @@ public class DocsUploadSevice {
 		}
 	}
 
+	@Transactional
 	public Map uploadFile(MultipartFile file, Long referenceId, String remarks, String referenceType,
 			String financialYear) {
 
 		DocsUpload invoiceDocs = new DocsUpload();
 		String finalPath = getFinalPath(referenceType);
 		try {
+			System.out.println("file Uplaod Is Called At:" + LocalDate.now());
 			// Save the file to the database
 			invoiceDocs.setReferenceId(referenceId);
 			invoiceDocs.setRemarks(remarks);
 			invoiceDocs.setReferenceType(referenceType);
-			;
+
 			System.out.println("file name:" + file.getOriginalFilename());
 
 //			if ("SALES".equalsIgnoreCase(referenceType) || "PURCHASE".equalsIgnoreCase(referenceType)
@@ -225,7 +229,7 @@ public class DocsUploadSevice {
 
 			invoiceDocs = docsRepo.save(invoiceDocs);
 
-			invoiceDocs = docsRepo.findById(invoiceDocs.getDocsId()).get();
+//			invoiceDocs = docsRepo.findById(invoiceDocs.getDocsId()).get();
 
 			// Save the file to a directory if required
 			file.transferTo(new File(finalPath + invoiceDocs.getGeneratedFileName()));
@@ -235,8 +239,8 @@ public class DocsUploadSevice {
 			map.put("message", "File Uploaded Successfully");
 			map.put("status", 1);
 			Map retValues = new HashMap();
-			;
 			retValues.put("retValues", map);
+			System.out.println("file Uplaod Is Returned At success:" + LocalDate.now());
 			return retValues;
 
 		} catch (Exception e) {
@@ -246,8 +250,8 @@ public class DocsUploadSevice {
 			map.put("message", "File Uploaded UnSuccessfull");
 			map.put("status", 0);
 			Map retValues = new HashMap();
-			;
 			retValues.put("retValues", map);
+			System.out.println("file Uplaod Is Returned Failed At:" + LocalDate.now());
 			return retValues;
 		}
 	}
