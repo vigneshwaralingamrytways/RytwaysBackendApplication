@@ -108,7 +108,11 @@ public class DocumentService {
 					if (field.getFeildName() != null && field.getFeildValue() != null) {
 
 						paragraphText = paragraphText.replace("#" + field.getFeildName(), field.getFeildValue());
+						if(field.getFeildName().equalsIgnoreCase("name")) {
+							parameters.put("name",field.getFeildValue()); 
+						}
 					}
+					
 				}
 			}
 

@@ -53,19 +53,19 @@
 				<reportElement x="0" y="0" width="30" height="20" uuid="a19cfd38-3cb5-4509-bc20-4e7e52828487"/>
 				<text><![CDATA[Dear ]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="30" y="0" width="525" height="20" uuid="154e4577-23c8-4deb-a369-031c2f2aa3e8"/>
 				<textFieldExpression><![CDATA[$P{name}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="20" width="555" height="50" uuid="8c86518e-e146-4111-8ab0-e9b9426eff15"/>
 				<textFieldExpression><![CDATA[$P{para1}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="90" width="555" height="50" uuid="b0a4d679-95d0-462e-b2a6-8f2957046a54"/>
 				<textFieldExpression><![CDATA[$P{para2}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="160" width="555" height="40" uuid="2054b938-e2c7-4e58-8a0c-a440db54898e"/>
 				<textFieldExpression><![CDATA[$P{para3}]]></textFieldExpression>
 			</textField>
@@ -82,7 +82,7 @@
 
 Regards]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="280" y="70" width="275" height="20" uuid="77b6aa71-cf81-4bf7-b0c1-2d74ea885468"/>
 				<textFieldExpression><![CDATA[$P{name}]]></textFieldExpression>
 			</textField>
@@ -112,7 +112,7 @@ T M LAKSHMI NARAYANAN]]></text>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
 				<text><![CDATA[34/21, 3rd Street,  Rajajinagar, Villivakkam, Chennai 600049.]]></text>
 			</staticText>
-			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+			<textField isBlankWhenNull="true" hyperlinkType="Reference" hyperlinkTarget="Blank">
 				<reportElement x="141" y="60" width="98" height="20" uuid="a12a65da-0949-4de4-8993-b4590d6d56ba">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -123,7 +123,7 @@ T M LAKSHMI NARAYANAN]]></text>
 				<hyperlinkWhenExpression><![CDATA[$P{email} != null && !$P{email}.isEmpty()]]></hyperlinkWhenExpression>
 				<hyperlinkTooltipExpression><![CDATA["Click to email " + $P{email}]]></hyperlinkTooltipExpression>
 			</textField>
-			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+			<textField isBlankWhenNull="true" hyperlinkType="Reference" hyperlinkTarget="Blank">
 				<reportElement x="274" y="60" width="100" height="20" uuid="38d5768c-478c-488c-afe5-bef50f25e6e2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -133,7 +133,7 @@ T M LAKSHMI NARAYANAN]]></text>
 				<hyperlinkReferenceExpression><![CDATA["tel:" + $P{mobileNo}]]></hyperlinkReferenceExpression>
 				<hyperlinkWhenExpression><![CDATA[$P{mobileNo} != null && !$P{mobileNo}.isEmpty()]]></hyperlinkWhenExpression>
 			</textField>
-			<textField hyperlinkType="Reference" hyperlinkTarget="Blank">
+			<textField isBlankWhenNull="true" hyperlinkType="Reference" hyperlinkTarget="Blank">
 				<reportElement x="409" y="60" width="100" height="20" uuid="98390a63-a67d-4713-b5f7-a4ee7d978d06">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
