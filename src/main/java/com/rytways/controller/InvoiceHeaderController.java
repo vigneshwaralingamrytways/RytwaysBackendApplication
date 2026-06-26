@@ -34,7 +34,7 @@ public class InvoiceHeaderController {
 	private InvoiceHeaderService invoiceHeaderService;
 
 	@PostMapping("/search")
-	public List<InvoiceHeaderEntity> searchInvoices(@RequestBody Map<String, Object> payload) {
+	public List<Map<String, Object>> searchInvoices(@RequestBody Map<String, Object> payload) {
 //		Long customerId = payload.get("customerId") != null ? Long.valueOf(payload.get("customerId").toString()) : null;
 
 		LocalDate fromDate = null;
@@ -46,8 +46,14 @@ public class InvoiceHeaderController {
 		if (payload.get("toDate") != null && !payload.get("toDate").toString().isEmpty()) {
 			toDate = LocalDate.parse(payload.get("toDate").toString());
 		}
+		String typeOfHeader = "";
 
-		return invoiceHeaderService.searchInvoices( fromDate, toDate);
+		if (payload.get("typeOfHeader") != null && !payload.get("typeOfHeader").toString().isEmpty()) {
+
+			typeOfHeader = payload.get("typeOfHeader").toString();
+		}
+
+		return invoiceHeaderService.searchInvoices(typeOfHeader,fromDate, toDate);
 
 	}
 

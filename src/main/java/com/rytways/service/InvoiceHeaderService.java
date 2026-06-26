@@ -135,15 +135,36 @@ public class InvoiceHeaderService {
 		return finalResult;
 	}
 
-	public List<InvoiceHeaderEntity> searchInvoices(  LocalDate fromDate, LocalDate toDate) {
+	public List<Map<String, Object>> searchInvoices( String  typeOfHeader ,LocalDate fromDate, LocalDate toDate) {
 
 		Specification<InvoiceHeaderEntity> spec = Specification.where
 				(InvoiceHeaderSpec.invoiceDateFrom(fromDate)).and(InvoiceHeaderSpec.invoiceDateTo(toDate))
-				.and(InvoiceHeaderSpec.invoiceTypeOfHeaderLike("SALES"))
+				.and(InvoiceHeaderSpec.invoiceTypeOfHeaderLike(typeOfHeader))
 				.and(InvoiceHeaderSpec.excludeCanceledInvoices());
 		Sort sort = Sort.by(Sort.Direction.DESC, "invoiceDate");
 
-		return invoiceHeaderRepo.findAll(spec, sort);
+		List<InvoiceHeaderEntity> list = invoiceHeaderRepo.findAll(spec,sort);
+
+		List<Map<String, Object>> result = new ArrayList<>();
+
+		for (InvoiceHeaderEntity header : list) {
+		    Map<String, Object> map = new HashMap<>();
+
+		    map.put("invoiceHeader", header);
+		    map.put("invoiceDetails", header.getInvoiceDetails());
+
+		    map.put("paymentDetails",
+		        paymentDetailsRepo.findByInvoiceHeader_InvoiceHeaderId(header.getInvoiceHeaderId())
+		                          .orElse(null));
+
+		    map.put("makePayment",
+		        makePaymentRepo.findByHeaderId(header.getInvoiceHeaderId()));
+
+		    result.add(map);
+		}
+
+		return result;
+//		return invoiceHeaderRepo.findAll(spec, sort);
 	}
 
 	// getall header,Invoicedetails,paymentDetail,makePayment

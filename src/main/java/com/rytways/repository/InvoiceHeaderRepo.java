@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -45,6 +46,12 @@ public interface InvoiceHeaderRepo
 			+ "MONTH(i.invoice_date) = MONTH(CURRENT_DATE) AND " + "YEAR(i.invoice_date) = YEAR(CURRENT_DATE) "
 			+ "ORDER BY i.invoice_date DESC, i.invoice_header_id DESC", nativeQuery = true)
 	List<InvoiceHeaderEntity> findAllByInvoiceTypeAndCurrentMonth(@Param("type") String type);
+
+//
+	@Query(value = "SELECT * FROM invoice_header_entity i WHERE " + "i.type_of_invoice_header = :type AND "
+			+ "MONTH(i.invoice_date) = MONTH(CURRENT_DATE) AND " + "YEAR(i.invoice_date) = YEAR(CURRENT_DATE) "
+			+ "ORDER BY i.invoice_date DESC", nativeQuery = true)
+	List<InvoiceHeaderEntity> findAllByInvoiceTypeAndCurrentMonthSortByDate(@Param("type") String type);
 
 	@Query("SELECT ih FROM InvoiceHeaderEntity ih WHERE ih.typeOfInvoiceHeader = :type "
 			+ "AND (:fromDate IS NULL OR ih.invoiceDate >= :fromDate) "
